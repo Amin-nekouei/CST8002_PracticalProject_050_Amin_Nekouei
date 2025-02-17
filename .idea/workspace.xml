@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="33b4260b-24e0-433a-9a71-f0cf122709e6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/controller/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/main.py" afterDir="false" />
-    </list>
+    <list default="true" id="33b4260b-24e0-433a-9a71-f0cf122709e6" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,15 +41,16 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/aminn/PycharmProjects/practical project1/model"
+    "last_opened_file_path": "C:/Users/aminn/PycharmProjects/practical project1/templates"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\aminn\PycharmProjects\practical project1\templates" />
+      <recent name="C:\Users\aminn\PycharmProjects\practical project1\controller" />
       <recent name="C:\Users\aminn\PycharmProjects\practical project1\model" />
       <recent name="C:\Users\aminn\PycharmProjects\practical project1\" />
       <recent name="C:\Users\aminn\PycharmProjects\practical project1" />
-      <recent name="C:\Users\aminn\PycharmProjects\practical project1\templates" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\aminn\PycharmProjects\practical project1\data" />

@@ -2,10 +2,9 @@ from flask_bootstrap import Bootstrap5
 from flask import Flask, render_template, request
 from model.csv_reader import Csv_Reader
 from model.csv_writer import Csv_writer
-
 from model.data_repository import records
 from model.dto import DTO
-
+from form import Form
 
 """
 File name: [main.py]
@@ -41,11 +40,10 @@ def creating_id():
     for dto in records:
         id +=1
         dto.id = id
-
-# Initialize records and assign unique IDs
 data_reload()
-creating_id()
+# Initialize records and assign unique IDs
 writing_data()
+creating_id()
 
 # Number of records to display per page
 number_of_raws=10
@@ -58,15 +56,16 @@ def home():
                            records=display_records[:number_of_raws],
                            disable_next_button=(number_of_raws > 90),
                            disable_back_button=(number_of_raws < 9))
+
 @app.route('/reload')
 def reload():
     """Resets the number of displayed records to the default."""
     data_reload()
     global number_of_raws
     number_of_raws = 10
-    return render_template('result.html',)
-
-@ app.route('/next')
+    return render_template('result.html',
+                           records=display_records[:number_of_raws])
+@app.route('/next')
 def next():
     """Handles pagination to show the next set of records."""
     global number_of_raws
@@ -93,7 +92,7 @@ def back():
                            records=display_records[start_index:end_index],
                            disable_next_button=disable_next_button,
                            disable_back_button=disable_back_button)
-
+@app.route('/add', methods=["GET", "POST"])
 def add():
     """Handles adding new records through a form submission."""
     form = Form()
@@ -127,6 +126,9 @@ def add():
                                disable_next_button=(number_of_raws > 90),
                                disable_back_button=(number_of_raws < 9))
     return render_template('add.html', form=form)
+
+
+
 @app.route('/edit/<int:record_id>', methods=['GET', 'POST'])
 def edit(record_id):
     """Handles editing an existing record identified by record_id."""
@@ -179,6 +181,27 @@ def edit(record_id):
                                disable_back_button=(number_of_raws < 9))
     return render_template('edit.html', form=form)
 
+@app.route('/delete/<int:record_id>', methods=['GET', 'POST'])
+def delete(record_id):
+    """Runs the Flask application in debug mode."""
+    global number_of_raws
+    global display_records
+    #Deleting the choosen record
+    del records[record_id-1]
+
+    # rewrite the csv file and recreate the ids
+    new_file.write()
+    creating_id()
+
+    end_index = number_of_raws
+    start_index = number_of_raws - 10
+    number_of_raws = end_index  # Update the global variable
+    disable_next_button = number_of_raws > 90
+    disable_back_button = number_of_raws < 9
+    return render_template('result.html',
+                           records=display_records[start_index:end_index],
+                           disable_next_button=disable_next_button,
+                           disable_back_button=disable_back_button)
 if __name__ == '__main__':
     """Runs the Flask web application."""
     app.run(debug=True, use_reloader=False)
