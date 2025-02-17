@@ -33,6 +33,7 @@ class DTO:
         """
         Initializes all attributes of the DTO class to None.
         """
+        self._id = None
         self._region = None
         self._district = None
         self._license_number = None

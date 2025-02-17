@@ -1,6 +1,7 @@
 import pandas
-from dto import DTO
-from data_repository import records
+
+from model.data_repository import records
+from model.dto import DTO
 
 """
 File name: [csv_reader.py]
@@ -67,26 +68,26 @@ class Csv_Reader:
         if self.data is None:
             print("No data loaded. Please use the `data_reader` method first.")
             return
+        id = 0
 
         for index, row in self.data.iterrows():
-
-            dto = DTO()
-            dto.region = row['Region']
-            dto.district = row['District']
-            dto.license_number = row['License-Number']
-            dto.facility_name = row['Facility-Name']
-            dto.facility_type = row['Facility-Type']
-            dto.facility_address_1 = row['Facility-Address-1']
-            dto.facility_address_2 = row['Facility-Address-2']
-            dto.facility_address_3 = row['Facility-Address-3']
-            dto.max_number_of_children = row['Max-Number-of-Children']
-            dto.max_number_of_infants = row['Max-Number-of-Infants']
-            dto.max_number_of_preschool_aged_children = row['Max-Number-of-Preschool-Aged-Children']
-            dto.max_number_of_school_age_children = row['Max-Number-of-School-Age-Children']
-            dto.language_of_service = row['Language-of-Service']
-            dto.operator_id = row['Operator-Id']
-            dto.designated_facility = row['Designated-Facility']
-
-            records.append(dto)
+            if index <100:
+                dto = DTO()
+                dto.region = row['Region']
+                dto.district = row['District']
+                dto.license_number = row['License-Number']
+                dto.facility_name = row['Facility-Name']
+                dto.facility_type = row['Facility-Type']
+                dto.facility_address_1 = row['Facility-Address-1']
+                dto.facility_address_2 = row['Facility-Address-2']
+                dto.facility_address_3 = row['Facility-Address-3']
+                dto.max_number_of_children = row['Max-Number-of-Children']
+                dto.max_number_of_infants = row['Max-Number-of-Infants']
+                dto.max_number_of_preschool_aged_children = row['Max-Number-of-Preschool-Aged-Children']
+                dto.max_number_of_school_age_children = row['Max-Number-of-School-Age-Children']
+                dto.language_of_service = row['Language-of-Service']
+                dto.operator_id = row['Operator-Id']
+                dto.designated_facility = row['Designated-Facility']
+                records.append(dto)
 
         print("Data Loaded Successfully.")

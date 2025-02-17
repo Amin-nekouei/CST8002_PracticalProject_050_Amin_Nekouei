@@ -1,0 +1,62 @@
+from flask_bootstrap import Bootstrap5
+from flask import Flask, render_template, request
+from model.csv_reader import Csv_Reader
+
+from model.data_repository import records
+from model.dto import DTO
+
+
+"""
+File name: [main.py]
+@ author Amin Nekouei - 041139675
+Course: CST8002_050
+Assignment: Practical Project 1
+Date: 26 - 1 - 2025
+Professor: Todd Keuleman
+"""
+
+app = Flask(__name__,template_folder="../templates")
+app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+Bootstrap5(app)
+
+# Create instances of CSV reader and writer
+original_file = Csv_Reader()
+
+
+
+# Load data from the CSV file
+# Load the data into the repository
+original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
+original_file.data_loader()
+
+
+
+def creating_id():
+    """Assigns a unique ID to each record in the dataset."""
+    id = 0
+    for dto in records:
+        id +=1
+        dto.id = id
+
+# Initialize records and assign unique IDs
+
+creating_id()
+
+# Number of records to display per page
+number_of_raws=10
+display_records = records # Holds all records for rendering
+
+@app.route('/')
+def home():
+    """Renders the homepage displaying the first set of records."""
+    return render_template('result.html',
+                           records=display_records[:number_of_raws],
+                           disable_next_button=(number_of_raws > 90),
+                           disable_back_button=(number_of_raws < 9))
+
+
+if __name__ == '__main__':
+    """Runs the Flask web application."""
+    app.run(debug=True, use_reloader=False)
+
+
