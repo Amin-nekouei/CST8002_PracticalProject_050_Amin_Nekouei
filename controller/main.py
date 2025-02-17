@@ -1,6 +1,7 @@
 from flask_bootstrap import Bootstrap5
 from flask import Flask, render_template, request
 from model.csv_reader import Csv_Reader
+from model.csv_writer import Csv_writer
 
 from model.data_repository import records
 from model.dto import DTO
@@ -21,7 +22,7 @@ Bootstrap5(app)
 
 # Create instances of CSV reader and writer
 original_file = Csv_Reader()
-
+new_file = Csv_writer()
 
 
 # Load data from the CSV file
@@ -30,7 +31,9 @@ def data_reload():
     original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
     original_file.data_loader()
 
-
+def writing_data():
+    """Writes the updated records to the CSV file."""
+    new_file.write()
 
 def creating_id():
     """Assigns a unique ID to each record in the dataset."""
@@ -42,6 +45,7 @@ def creating_id():
 # Initialize records and assign unique IDs
 data_reload()
 creating_id()
+writing_data()
 
 # Number of records to display per page
 number_of_raws=10
