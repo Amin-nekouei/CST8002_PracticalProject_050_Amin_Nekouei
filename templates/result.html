@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}results{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="d-flex gap-2 justify-content-center py-5">
+      <button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;" onclick="window.location.href='/reload';">Refresh</button>
+<button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;" onclick="window.location.href='/add';">Add</button>
+</div>
+      <table class="table table-striped table-dark">
+        <thead>
+          <tr>
+            <th scope="col">Number</th>
+            <th scope="col">Region</th>
+            <th scope="col">District</th>
+            <th scope="col">License Number</th>
+            <th scope="col">Facility Name</th>
+            <th scope="col">Facility Type</th>
+            <th scope="col">Address</th>
+            <th scope="col">Max Children</th>
+            <th scope="col">Max Infants</th>
+            <th scope="col">Preschool-Aged Children</th>
+            <th scope="col">Max School-Aged Children</th>
+            <th scope="col">Language of Service</th>
+            <th scope="col">Operator ID</th>
+            <th scope="col">Designated Facility</th>
+            <th scope="col">Modify</th>
+
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for dto in records %}
+          <tr>
+            <td>{{ dto.id }}</td>
+            <td>{{ dto.region }}</td>
+            <td>{{ dto.district }}</td>
+            <td>{{ dto.license_number }}</td>
+            <td>{{ dto.facility_name }}</td>
+            <td>{{ dto.facility_type }}</td>
+            <td>{{ dto.facility_address_1 }} {{ dto.facility_address_2 }} {{ dto.facility_address_3 }}</td>
+            <td>{{ dto.max_number_of_children }}</td>
+            <td>{{ dto.max_number_of_infants }}</td>
+            <td>{{ dto.max_number_of_preschool_aged_children }}</td>
+            <td>{{ dto.max_number_of_school_age_children }}</td>
+            <td>{{ dto.language_of_service }}</td>
+            <td>{{ dto.operator_id }}</td>
+            <td>{{ dto.designated_facility }}</td>
+            <td>
+              <div class="d-flex  py-3">
+<button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick= "window.location.href='/delete/{{ dto.id }}';">Delete</button>
+            </div> <div class="d-flex py-3">
+<button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick="window.location.href='/edit/{{ dto.id }}';">Edit</button>
+
+</div>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+    <div class="d-flex gap-2 justify-content-center py-5">
+<button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;" onclick= "window.location.href='/next';"{% if disable_next_button %} disabled {% endif %} >Next</button>
+      <button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;"onclick= "window.location.href='/back';"{% if disable_back_button %} disabled {% endif %}>Previous</button>
+
+</div>
+  </div>
+</div>
+{% endblock %}
