@@ -127,6 +127,57 @@ def add():
                                disable_next_button=(number_of_raws > 90),
                                disable_back_button=(number_of_raws < 9))
     return render_template('add.html', form=form)
+@app.route('/edit/<int:record_id>', methods=['GET', 'POST'])
+def edit(record_id):
+    """Handles editing an existing record identified by record_id."""
+    form = Form()
+    dto = records[record_id-1]
+    if request.method == 'GET':
+        # Pre-fill form with existing data
+        form.region.data = dto._region
+        form.district.data = dto._district
+        form.license_number.data = dto._license_number
+        form.facility_name.data = dto._facility_name
+        form.facility_type.data = dto._facility_type
+        form.facility_address_1.data = dto._facility_address_1
+        form.facility_address_2.data = dto._facility_address_2
+        form.facility_address_3.data = dto._facility_address_3
+        form.max_number_of_children.data = dto._max_number_of_children
+        form.max_number_of_infants.data = dto._max_number_of_infants
+        form.max_number_of_preschool_aged_children.data = dto._max_number_of_preschool_aged_children
+        form.max_number_of_school_age_children.data = dto._max_number_of_school_age_children
+        form.language_of_service.data = dto._language_of_service
+        form.operator_id.data = dto._operator_id
+        form.designated_facility.data = dto._designated_facility
+
+
+    if form.validate_on_submit():
+        # Update record details
+        dto._region = form.region.data
+        dto._district = form.district.data
+        dto._license_number = form.license_number.data
+        dto._facility_name = form.facility_name.data
+        dto._facility_type = form.facility_type.data
+        dto._facility_address_1 = form.facility_address_1.data
+        dto._facility_address_2 = form.facility_address_2.data
+        dto._facility_address_3 = form.facility_address_3.data
+        dto._max_number_of_children = form.max_number_of_children.data
+        dto._max_number_of_infants = form.max_number_of_infants.data
+        dto._max_number_of_preschool_aged_children = form.max_number_of_preschool_aged_children.data
+        dto._max_number_of_school_age_children = form.max_number_of_school_age_children.data
+        dto._language_of_service = form.language_of_service.data
+        dto._operator_id = form.operator_id.data
+        dto._designated_facility = int(form.designated_facility.data)
+
+        # Save changes
+        records[record_id - 1] = dto
+        new_file.write()
+
+        return render_template('result.html',
+                               records=records[:number_of_raws],
+                               disable_next_button=(number_of_raws > 90),
+                               disable_back_button=(number_of_raws < 9))
+    return render_template('edit.html', form=form)
 
 if __name__ == '__main__':
     """Runs the Flask web application."""
