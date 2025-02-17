@@ -26,8 +26,9 @@ original_file = Csv_Reader()
 
 # Load data from the CSV file
 # Load the data into the repository
-original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
-original_file.data_loader()
+def data_reload():
+    original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
+    original_file.data_loader()
 
 
 
@@ -39,7 +40,7 @@ def creating_id():
         dto.id = id
 
 # Initialize records and assign unique IDs
-
+data_reload()
 creating_id()
 
 # Number of records to display per page
@@ -53,7 +54,14 @@ def home():
                            records=display_records[:number_of_raws],
                            disable_next_button=(number_of_raws > 90),
                            disable_back_button=(number_of_raws < 9))
-
+@app.route('/reload')
+def reload():
+    """Resets the number of displayed records to the default."""
+    data_reload()
+    global number_of_raws
+    number_of_raws = 10
+    return render_template('result.html',
+                           records=display_records[:number_of_raws])
 
 if __name__ == '__main__':
     """Runs the Flask web application."""
