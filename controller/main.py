@@ -65,8 +65,36 @@ def reload():
     global number_of_raws
     number_of_raws = 10
     return render_template('result.html',
-                           records=display_records[:number_of_raws])
+        @ app.route('/next')
 
+        @ app.route('/next')
+
+def next():
+    """Handles pagination to show the next set of records."""
+    global number_of_raws
+    start_index = number_of_raws
+    end_index = number_of_raws + 10
+    number_of_raws = end_index  # Update the global variable
+    disable_next_button = number_of_raws > 90
+    disable_back_button = number_of_raws < 9
+    return render_template('result.html',
+                           records=display_records[start_index:end_index],
+                           disable_next_button=disable_next_button,
+                           disable_back_button=disable_back_button)
+
+@app.route('/back')
+def back():
+    """Handles pagination to show the previous set of records."""
+    global number_of_raws
+    end_index = number_of_raws
+    start_index = number_of_raws - 10
+    number_of_raws = start_index  # Update the global variable
+    disable_next_button = number_of_raws > 90
+    disable_back_button = number_of_raws < 9
+    return render_template('result.html',
+                           records=display_records[start_index:end_index],
+                           disable_next_button=disable_next_button,
+                           disable_back_button=disable_back_button)
 if __name__ == '__main__':
     """Runs the Flask web application."""
     app.run(debug=True, use_reloader=False)
