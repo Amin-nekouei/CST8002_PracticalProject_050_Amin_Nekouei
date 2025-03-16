@@ -1,8 +1,6 @@
 import pandas
 
-from model.data_repository import records
-from model.dto import DTO
-
+from Persistence.db_connection import DatabaseConnection
 """
 File name: [csv_reader.py]
 @ author Amin Nekouei - 041139675
@@ -25,14 +23,7 @@ class Csv_Reader:
         Initializes the Csv_Reader class, ensuring any previous records are cleaned up.
         """
         self.data = None
-        self.data_cleaner()
-
-    def data_cleaner(self):
-        """
-        Clears the global records list to clean up any previous data.
-        """
-        records.clear()
-        print("Previous data cleaned up.")
+        self.db_conn = DatabaseConnection()
 
     def data_reader(self, file_path: str) -> None:
         """
@@ -58,6 +49,8 @@ class Csv_Reader:
             print(f"An unexpected error occurred: {e}")
 
     def data_loader(self):
+        self.db_conn.create_table()
+        self.db_conn.truncate()
         """
         Iterates through the DataFrame rows, converts each row into a DTO object,
         and appends it to the global records list.
@@ -68,26 +61,25 @@ class Csv_Reader:
         if self.data is None:
             print("No data loaded. Please use the `data_reader` method first.")
             return
-        id = 0
+        self.data = self.data.where(pandas.notnull(self.data), None)
 
         for index, row in self.data.iterrows():
-            if index <100:
-                dto = DTO()
-                dto.region = row['Region']
-                dto.district = row['District']
-                dto.license_number = row['License-Number']
-                dto.facility_name = row['Facility-Name']
-                dto.facility_type = row['Facility-Type']
-                dto.facility_address_1 = row['Facility-Address-1']
-                dto.facility_address_2 = row['Facility-Address-2']
-                dto.facility_address_3 = row['Facility-Address-3']
-                dto.max_number_of_children = row['Max-Number-of-Children']
-                dto.max_number_of_infants = row['Max-Number-of-Infants']
-                dto.max_number_of_preschool_aged_children = row['Max-Number-of-Preschool-Aged-Children']
-                dto.max_number_of_school_age_children = row['Max-Number-of-School-Age-Children']
-                dto.language_of_service = row['Language-of-Service']
-                dto.operator_id = row['Operator-Id']
-                dto.designated_facility = row['Designated-Facility']
-                records.append(dto)
+            self.db_conn.insert_facility(
+                region=row['Region'],
+                district=row['District'],
+                license_number=row['License-Number'],
+                facility_name=row['Facility-Name'],
+                facility_type=row['Facility-Type'],
+                address_1=row['Facility-Address-1'],
+                address_2=row['Facility-Address-2'],
+                address_3=row['Facility-Address-3'],
+                max_children=row['Max-Number-of-Children'],
+                max_infants=row['Max-Number-of-Infants'],
+                max_preschool=row['Max-Number-of-Preschool-Aged-Children'],
+                max_school_age=row['Max-Number-of-School-Age-Children'],
+                language=row['Language-of-Service'],
+                operator_id=row['Operator-Id'],
+                designated=row['Designated-Facility']
+            )
 
         print("Data Loaded Successfully.")

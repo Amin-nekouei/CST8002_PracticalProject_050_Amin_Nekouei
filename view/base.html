@@ -1,45 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
-    {% block styles %}
-    <!-- Load Bootstrap-Flask CSS -->
-    {{ bootstrap.load_css() }}
-    {% endblock %}
+        {% block styles %}
+        <!-- Load Bootstrap-Flask CSS -->
+        {{ bootstrap.load_css() }}
+        {% endblock %}
 
-    <!-- Custom Styles -->
-    <title>{% block title %}My Flask App{% endblock %}</title>
+        <!-- Custom Styles -->
+        <title>{% block title %}My Flask App{% endblock %}</title>
 
-    <style>
-        body {
-            background-color: #333;
-            color: white;
-        }
+        <style>
+            body {
+                background-color: #333;
+                color: white;
+            }
 
-        a {
-            color: #ffc107;
-        }
+            a {
+                color: #ffc107;
+            }
 
-        .jumbotron {
-            display: flex;
-            align-items: center;
-            margin: 0;
-            height: 100vh;
-            color: white;
-            background-color: #333;
-        }
-    </style>
+            .jumbotron {
+                display: flex;
+                align-items: center;
+                margin: 0;
+                height: 100vh;
+                color: white;
+                background-color: #333;
+            }
+        </style>
 
-    {% block head %}{% endblock %}
-</head>
-<body>
-    {% block content %}{% endblock %}
+        {% block head %}{% endblock %}
+    </head>
+    <body>
+        {% block content %}{% endblock %}
 
-    {% block scripts %}
-    <!-- Load Bootstrap JS -->
-    {{ bootstrap.load_js() }}
-    {% endblock %}
-</body>
-</html>
+        {% block scripts %}
+        <!-- Load Bootstrap JS -->
+        {{ bootstrap.load_js() }}
+        {% endblock %}
+    </body>
+    </html>

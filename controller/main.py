@@ -206,5 +206,3 @@ def delete(record_id):
 if __name__ == '__main__':
     """Runs the Flask web application."""
     app.run(debug=True, use_reloader=False)
-
-

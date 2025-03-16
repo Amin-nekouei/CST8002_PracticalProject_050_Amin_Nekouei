@@ -51,6 +51,20 @@ class DTO:
         self._designated_facility = None
 
     @property
+    def id(self):
+        """
+        Gets the id of the facility.
+
+        Returns:
+            int: The region of the facility.
+        """
+        return self._id
+
+    @id.setter
+    def id(self, id):
+        self._id = id
+
+    @property
     def region(self):
         """
         Gets the region of the facility.

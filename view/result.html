@@ -17,7 +17,6 @@
       <table class="table table-striped table-dark">
         <thead>
           <tr>
-            <th scope="col">Number</th>
             <th scope="col">Region</th>
             <th scope="col">District</th>
             <th scope="col">License Number</th>
@@ -38,8 +37,7 @@
         </thead>
         <tbody>
           {% for dto in records %}
-          <tr>
-            <td>{{ dto.id }}</td>
+
             <td>{{ dto.region }}</td>
             <td>{{ dto.district }}</td>
             <td>{{ dto.license_number }}</td>
@@ -55,9 +53,9 @@
             <td>{{ dto.designated_facility }}</td>
             <td>
               <div class="d-flex  py-3">
-<button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick= "window.location.href='/delete/{{ dto.id }}';">Delete</button>
+<button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick= "window.location.href='/delete/{{ dto._id }}';">Delete</button>
             </div> <div class="d-flex py-3">
-<button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick="window.location.href='/edit/{{ dto.id }}';">Edit</button>
+    <button class="btn btn-success rounded-pill px-3" type="button" style="width: 100px;" onclick="window.location.href='/edit/{{ dto._id }}';">Edit</button>
 
 </div>
             </td>
