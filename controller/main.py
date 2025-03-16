@@ -1,8 +1,9 @@
 from flask_bootstrap import Bootstrap5
 from flask import Flask, render_template, request
-from model.csv_reader import Csv_Reader
-from model.csv_writer import Csv_writer
-from model.data_repository import records
+from Persistence.csv_reader import Csv_Reader
+
+from Persistence.db_connection import DatabaseConnection
+from model.data_repository import DataRepository
 from model.dto import DTO
 from form import Form
 
@@ -15,37 +16,26 @@ Date: 26 - 1 - 2025
 Professor: Todd Keuleman
 """
 
-app = Flask(__name__,template_folder="../templates")
+app = Flask(__name__,template_folder="../view")
 app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
 Bootstrap5(app)
 
 # Create instances of CSV reader and writer
 original_file = Csv_Reader()
-new_file = Csv_writer()
+db_conn = DatabaseConnection()
+data_repo = DataRepository(db_conn)
 
 print("Developed By Amin Nekouei")
 
 # Load data from the CSV file
 # Load the data into the repository
-def data_reload():
-    original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
-    original_file.data_loader()
 
-def writing_data():
-    """Writes the updated records to the CSV file."""
-    new_file.write()
+original_file.data_reader("../data/Licensed_Early_Learning_and_Childcare_Facilities.csv")  # Read the data from the CSV file
+original_file.data_loader()
 
-def creating_id():
-    """Assigns a unique ID to each record in the dataset."""
-    id = 0
-    for dto in records:
-        id +=1
-        dto.id = id
-data_reload()
+data_repo.readall()
 # Initialize records and assign unique IDs
-writing_data()
-creating_id()
-
+records = data_repo.records[:100]
 # Number of records to display per page
 number_of_raws=10
 display_records = records # Holds all records for rendering
@@ -61,11 +51,18 @@ def home():
 @app.route('/reload')
 def reload():
     """Resets the number of displayed records to the default."""
-    data_reload()
+
     global number_of_raws
+    global display_records
+    global records
+    data_repo.readall()
+    records= data_repo.records
+    display_records=records[:100]
     number_of_raws = 10
     return render_template('result.html',
-                           records=display_records[:number_of_raws])
+                           records=display_records[:number_of_raws],
+                           disable_next_button=(number_of_raws > 90),
+                           disable_back_button=(number_of_raws < 9))
 @app.route('/next')
 def next():
     """Handles pagination to show the next set of records."""
@@ -95,6 +92,7 @@ def back():
                            disable_back_button=disable_back_button)
 @app.route('/add', methods=["GET", "POST"])
 def add():
+    global records
     """Handles adding new records through a form submission."""
     form = Form()
     if form.validate_on_submit():
@@ -118,25 +116,49 @@ def add():
         new_dto._designated_facility = int(form.designated_facility.data)
 
         # Add new record at the beginning and reassign IDs
-        records.insert(0, new_dto)
-        creating_id()
-        writing_data()
+        db_conn.insert_facility(
+            new_dto._region,
+            new_dto._district,
+            new_dto._license_number,
+            new_dto._facility_name,
+            new_dto._facility_type,
+            new_dto._facility_address_1,
+            new_dto._facility_address_2,
+            new_dto._facility_address_3,
+            new_dto._max_number_of_children,
+            new_dto._max_number_of_infants,
+            new_dto._max_number_of_preschool_aged_children,
+            new_dto._max_number_of_school_age_children,
+            new_dto._language_of_service,
+            new_dto._operator_id,
+            new_dto._designated_facility
+
+        )
+        data_repo.readall()
+        records = data_repo.records
+
 
         return render_template('result.html',
-                               records=records[:number_of_raws],
+                               records=data_repo.records[:number_of_raws],
                                disable_next_button=(number_of_raws > 90),
                                disable_back_button=(number_of_raws < 9))
     return render_template('add.html', form=form)
 
 
 
+from flask import redirect, url_for
+
 @app.route('/edit/<int:record_id>', methods=['GET', 'POST'])
 def edit(record_id):
-    """Handles editing an existing record identified by record_id."""
+    global records
+    global display_records
     form = Form()
-    dto = records[record_id-1]
+    dto = db_conn.read_by_id(record_id)
+    if dto is None:
+        return "Record not found", 404
+
     if request.method == 'GET':
-        # Pre-fill form with existing data
+        # Pre-fill form
         form.region.data = dto._region
         form.district.data = dto._district
         form.license_number.data = dto._license_number
@@ -152,7 +174,6 @@ def edit(record_id):
         form.language_of_service.data = dto._language_of_service
         form.operator_id.data = dto._operator_id
         form.designated_facility.data = dto._designated_facility
-
 
     if form.validate_on_submit():
         # Update record details
@@ -173,13 +194,32 @@ def edit(record_id):
         dto._designated_facility = int(form.designated_facility.data)
 
         # Save changes
-        records[record_id - 1] = dto
-        new_file.write()
+        db_conn.update_facility(
+            dto.id,
+            dto._region,
+            dto._district,
+            dto._license_number,
+            dto._facility_name,
+            dto._facility_type,
+            dto._facility_address_1,
+            dto._facility_address_2,
+            dto._facility_address_3,
+            dto._max_number_of_children,
+            dto._max_number_of_infants,
+            dto._max_number_of_preschool_aged_children,
+            dto._max_number_of_school_age_children,
+            dto._language_of_service,
+            dto._operator_id,
+            dto._designated_facility
+        )
 
-        return render_template('result.html',
-                               records=records[:number_of_raws],
-                               disable_next_button=(number_of_raws > 90),
-                               disable_back_button=(number_of_raws < 9))
+        # IMPORTANT: Reload updated records!
+        data_repo.readall()
+        records = data_repo.records
+        display_records = records[:100]
+
+        return redirect(url_for('home'))
+
     return render_template('edit.html', form=form)
 
 @app.route('/delete/<int:record_id>', methods=['GET', 'POST'])
@@ -187,13 +227,13 @@ def delete(record_id):
     """Runs the Flask application in debug mode."""
     global number_of_raws
     global display_records
+    global records
     #Deleting the choosen record
-    del records[record_id-1]
-
+    db_conn.delete_facility(record_id)
+    data_repo.readall()
+    records = data_repo.records
+    display_records = records[:100]
     # rewrite the csv file and recreate the ids
-    new_file.write()
-    creating_id()
-
     end_index = number_of_raws
     start_index = number_of_raws - 10
     number_of_raws = end_index  # Update the global variable
@@ -206,3 +246,5 @@ def delete(record_id):
 if __name__ == '__main__':
     """Runs the Flask web application."""
     app.run(debug=True, use_reloader=False)
+
+

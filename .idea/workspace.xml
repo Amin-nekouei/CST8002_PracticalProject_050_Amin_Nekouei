@@ -4,18 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="33b4260b-24e0-433a-9a71-f0cf122709e6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Persistence/db_connection.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Persistence/csv_reader.py" beforeDir="false" afterPath="$PROJECT_DIR$/Persistence/csv_reader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Persistence/csv_writer.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/controller/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/data_repository.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/data_repository.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/model/dto.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/dto.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/controller_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/test/controller_test.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/view/base.html" beforeDir="false" afterPath="$PROJECT_DIR$/view/base.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/view/result.html" beforeDir="false" afterPath="$PROJECT_DIR$/view/result.html" afterDir="false" />
-    </list>
+    <list default="true" id="33b4260b-24e0-433a-9a71-f0cf122709e6" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
