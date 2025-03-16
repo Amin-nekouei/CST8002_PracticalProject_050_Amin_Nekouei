@@ -1,4 +1,3 @@
-
 import mysql.connector
 
 from model.dto import DTO
