@@ -7,26 +7,46 @@ Date: 26 - 1 - 2025
 Professor: Todd Keuleman
 
 This module contains a global variable `records` used to store DTO objects.
-The `records` list serves as a data repository, where all parsed CSV records
+The `records` list serves as a data repository, where all records
 are stored during the runtime of the application.
 
 Attributes:
     records (list): A list to store DTO objects, each representing a record
-    parsed from the CSV file.
+    parsed from the database.
 """
+
 from Persistence.db_connection import DatabaseConnection
 from model.dto import DTO
 
 
 class DataRepository:
+    """
+    A repository class for storing and managing facility records.
+
+    Attributes:
+        records (list): A list to store DTO objects parsed from the database.
+        db_conn (DatabaseConnection): The database connection instance.
+    """
+
     def __init__(self, conn):
+        """
+        Initializes the DataRepository with an empty records list and a database connection.
+
+        Args:
+            conn (DatabaseConnection): An instance of the database connection.
+        """
         self.records = []
         self.db_conn = conn
 
-
     def readall(self):
+        """
+        Reads all facility records from the database, converts them into DTO objects,
+        and stores them in the `records` list.
+
+        Clears any existing records before loading new ones.
+        """
         self.records.clear()
-        rows =self.db_conn.read_facilities()
+        rows = self.db_conn.read_facilities()
         for row in rows:
             dto = DTO()
             dto.id = row[0]
@@ -47,5 +67,3 @@ class DataRepository:
             dto.designated_facility = row[15]
             self.records.append(dto)
         print(self.records[0])
-
-

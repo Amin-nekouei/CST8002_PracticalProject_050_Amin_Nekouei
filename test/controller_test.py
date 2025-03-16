@@ -3,7 +3,17 @@ from Persistence.db_connection import DatabaseConnection
 
 @pytest.fixture
 def db():
-    # Create a test database connection
+    """
+    Fixture to set up a test database connection.
+
+    - Initializes a new DatabaseConnection.
+    - Ensures the facilities table exists.
+    - Truncates the table before and after the test to ensure clean state.
+    - Closes the database connection after the test completes.
+
+    Yields:
+        DatabaseConnection: An instance of the test database connection.
+    """
     db_conn = DatabaseConnection()
     db_conn.create_table()
     db_conn.truncate()  # Clean table before test
@@ -12,6 +22,19 @@ def db():
     db_conn.close()
 
 def test_insert_and_read_facility(db):
+    """
+    Test inserting a facility into the database and reading it back.
+
+    Steps:
+        1. Inserts a single test facility record using insert_facility().
+        2. Reads all facilities using read_facilities().
+        3. Asserts:
+            - Exactly one record exists.
+            - Key field values match the inserted data.
+
+    Args:
+        db (DatabaseConnection): The test database connection provided by the fixture.
+    """
     # Insert test data
     db.insert_facility(
         region="Test Region",
