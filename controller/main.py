@@ -3,6 +3,7 @@ from flask import Flask, render_template, request
 from Persistence.csv_reader import Csv_Reader
 
 from Persistence.db_connection import DatabaseConnection
+from controller.dashboard import Dashboard
 from model.data_repository import DataRepository
 from model.dto import DTO
 from form import Form
@@ -45,6 +46,9 @@ def get_sort_value_multiple(record, sort_by_list):
         value = getattr(record, f'_{sort_field}', '')
         sort_values.append(value)
     return tuple(sort_values)
+
+# After data is loaded
+Dashboard(app, data_repo.records)
 
 @app.route('/')
 def home():
