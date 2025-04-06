@@ -64,27 +64,52 @@
       <button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;" onclick="window.location.href='/reload';">Refresh</button>
 <button class="btn btn-success rounded-pill px-3" type="button" style="width: 120px;" onclick="window.location.href='/add';">Add</button>
 </div>
+      <div class="table-responsive" style="width: 110%; margin: auto;">
       <table class="table table-striped table-dark">
-        <thead>
-          <tr>
-            <th scope="col">Region</th>
-            <th scope="col">District</th>
-            <th scope="col">License Number</th>
-            <th scope="col">Facility Name</th>
-            <th scope="col">Facility Type</th>
-            <th scope="col">Address</th>
-            <th scope="col">Max Children</th>
-            <th scope="col">Max Infants</th>
-            <th scope="col">Preschool-Aged Children</th>
-            <th scope="col">Max School-Aged Children</th>
-            <th scope="col">Language of Service</th>
-            <th scope="col">Operator ID</th>
-            <th scope="col">Designated Facility</th>
-            <th scope="col">Modify</th>
+<thead class="align-middle">
+  <tr>
+    {% set headers = [
+      ('region', 'Region', 'col-region'),
+      ('district', 'District', 'col-district'),
+      ('license_number', 'License Number', ''),
+      ('facility_name', 'Facility Name', 'col-name'),
+      ('facility_type', 'Facility Type', ''),
+      (None, 'Address', 'col-address'),
+      ('max_number_of_children', 'Max Children', ''),
+      ('max_number_of_infants', 'Max Infants', ''),
+      ('max_number_of_preschool_aged_children', 'Preschool-Aged Children', ''),
+      ('max_number_of_school_age_children', 'Max School-Aged Children', ''),
+      ('language_of_service', 'Language of Service', ''),
+      ('operator_id', 'Operator ID', ''),
+      ('designated_facility', 'Designated Facility', ''),
+      (None, 'Modify', '')
+    ] %}
+
+    {% for field, label, colclass in headers %}
+      <th class="{{ colclass }}">
+        {% if field %}
+          <a href="{{ url_for('home', sort_by=field, order='asc' if order != 'asc' or sort_by != field else 'desc') }}"
+             class="text-white text-decoration-none">
+            <span class="sortable-header">
+              {{ label }}
+              <span class="sort-arrow {% if sort_by == field %}active{% endif %}">
+                {% if sort_by == field %}
+                  {{ '↑' if order == 'asc' else '↓' }}
+                {% else %}
+                  ↑
+                {% endif %}
+              </span>
+            </span>
+          </a>
+        {% else %}
+          <span>{{ label }}</span>
+        {% endif %}
+      </th>
+    {% endfor %}
+  </tr>
+</thead>
 
 
-          </tr>
-        </thead>
         <tbody>
           {% for dto in records %}
 
@@ -114,6 +139,7 @@
           {% endfor %}
         </tbody>
       </table>
+    </div>
 
     </div>
     <div class="d-flex gap-2 justify-content-center py-5">

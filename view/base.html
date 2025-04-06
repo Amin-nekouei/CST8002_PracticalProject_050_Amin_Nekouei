@@ -1,45 +1,63 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
-        {% block styles %}
-        <!-- Load Bootstrap-Flask CSS -->
-        {{ bootstrap.load_css() }}
-        {% endblock %}
+    {% block styles %}
+    <!-- Load Bootstrap-Flask CSS -->
+    {{ bootstrap.load_css() }}
+    {% endblock %}
 
-        <!-- Custom Styles -->
-        <title>{% block title %}My Flask App{% endblock %}</title>
+    <!-- Custom Styles -->
+    <title>{% block title %}My Flask App{% endblock %}</title>
 
-        <style>
-            body {
-                background-color: #333;
-                color: white;
-            }
+    <style>
+        body {
+            background-color: #333;
+            color: white;
+        }
 
-            a {
-                color: #ffc107;
-            }
+        a {
+            color: #ffc107;
+        }
 
-            .jumbotron {
-                display: flex;
-                align-items: center;
-                margin: 0;
-                height: 100vh;
-                color: white;
-                background-color: #333;
-            }
-        </style>
+        .jumbotron {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            height: 100vh;
+            color: white;
+            background-color: #333;
+        }
+.sortable-header {
+display: inline-flex;
+align-items: center
+  }
 
-        {% block head %}{% endblock %}
-    </head>
-    <body>
-        {% block content %}{% endblock %}
+.sort-arrow {
+font-size: 1.8em;
+color: white;
+margin: 0;
+padding: 0;
+transform: translateY(1px); /* fine-tune arrow alignment */
+display: inline-block;
+}
 
-        {% block scripts %}
-        <!-- Load Bootstrap JS -->
-        {{ bootstrap.load_js() }}
-        {% endblock %}
-    </body>
-    </html>
+.sort-arrow.active {
+color: #28a745; /* Bootstrap green */
+}
+</style>
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% block content %}{% endblock %}
+
+    {% block scripts %}
+    <!-- Load Bootstrap JS -->
+    {{ bootstrap.load_js() }}
+    {% endblock %}
+</body>
+</html>

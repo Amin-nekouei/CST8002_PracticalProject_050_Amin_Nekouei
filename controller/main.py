@@ -42,11 +42,22 @@ display_records = records # Holds all records for rendering
 
 @app.route('/')
 def home():
-    """Renders the homepage displaying the first set of records."""
+    sort_by = request.args.get('sort_by')
+    order = request.args.get('order', 'asc')
+
+    records_to_show = display_records[:100]
+
+    if sort_by:
+        reverse = order == 'desc'
+        records_to_show = sorted(records_to_show, key=lambda x: getattr(x, f'_{sort_by}'), reverse=reverse)
+
     return render_template('result.html',
-                           records=display_records[:number_of_raws],
+                           records=records_to_show[:number_of_raws],
                            disable_next_button=(number_of_raws > 90),
-                           disable_back_button=(number_of_raws < 9))
+                           disable_back_button=(number_of_raws < 9),
+                           sort_by=sort_by,
+                           order=order)
+
 
 @app.route('/reload')
 def reload():
