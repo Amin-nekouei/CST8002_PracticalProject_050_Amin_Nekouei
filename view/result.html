@@ -88,19 +88,44 @@
     {% for field, label, colclass in headers %}
       <th class="{{ colclass }}">
         {% if field %}
-          <a href="{{ url_for('home', sort_by=field, order='asc' if order != 'asc' or sort_by != field else 'desc') }}"
-             class="text-white text-decoration-none">
-            <span class="sortable-header">
-              {{ label }}
-              <span class="sort-arrow {% if sort_by == field %}active{% endif %}">
-                {% if sort_by == field %}
-                  {{ '↑' if order == 'asc' else '↓' }}
-                {% else %}
-                  ↑
-                {% endif %}
-              </span>
-            </span>
-          </a>
+          {% set current_sort_by = (sort_by or '').split(',') %}
+{% set current_order = (order or '').split(',') %}
+
+{% for field, label, colclass in headers %}
+  <th class="{{ colclass }}">
+    {% if field %}
+      {% set index = current_sort_by.index(field) if field in current_sort_by else -1 %}
+      {% set next_order = 'desc' if index >= 0 and current_order[index] == 'asc' else 'asc' %}
+
+      {% set new_sort_by = current_sort_by[:] %}
+      {% set new_order = current_order[:] %}
+
+      {% if index >= 0 %}
+        {% set _ = new_order.__setitem__(index, next_order) %}
+      {% else %}
+        {% do new_sort_by.append(field) %}
+        {% do new_order.append('asc') %}
+      {% endif %}
+
+      <a href="{{ url_for('home', sort_by=(','.join(new_sort_by)), order=(','.join(new_order))) }}"
+         class="text-white text-decoration-none">
+        <span class="sortable-header">
+          {{ label }}
+          <span class="sort-arrow {% if field in current_sort_by %}active{% endif %}">
+            {% if field in current_sort_by %}
+              {{ '↑' if current_order[current_sort_by.index(field)] == 'asc' else '↓' }}
+            {% else %}
+              ↑
+            {% endif %}
+          </span>
+        </span>
+      </a>
+    {% else %}
+      <span>{{ label }}</span>
+    {% endif %}
+  </th>
+{% endfor %}
+
         {% else %}
           <span>{{ label }}</span>
         {% endif %}

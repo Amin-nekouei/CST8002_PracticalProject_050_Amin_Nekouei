@@ -39,25 +39,53 @@ records = data_repo.records[:100]
 # Number of records to display per page
 number_of_raws=10
 display_records = records # Holds all records for rendering
+def get_sort_value_multiple(record, sort_by_list):
+    sort_values = []
+    for sort_field in sort_by_list:
+        value = getattr(record, f'_{sort_field}', '')
+        sort_values.append(value)
+    return tuple(sort_values)
 
 @app.route('/')
 def home():
-    sort_by = request.args.get('sort_by')
-    order = request.args.get('order', 'asc')
+    sort_by = request.args.get('sort_by', '')
+    order = request.args.get('order', '')
 
     records_to_show = display_records[:100]
 
+    # Initialize default empty sort lists to avoid UnboundLocalError
+    sort_fields = []
+    sort_orders = []
+
     if sort_by:
-        reverse = order == 'desc'
-        records_to_show = sorted(records_to_show, key=lambda x: getattr(x, f'_{sort_by}'), reverse=reverse)
+        sort_fields = [s for s in sort_by.split(',') if s.strip()]
+        sort_orders = order.split(',')
+
+        # Match number of orders with number of fields
+        if len(sort_fields) != len(sort_orders):
+            sort_orders = ['asc'] * len(sort_fields)
+
+        # Define a helper function to get attribute by field name
+        def get_sort_value(record, field_name):
+            attr_name = f'_{field_name}'
+            return getattr(record, attr_name, '')
+
+        # Apply stable sort for multiple fields (from last to first)
+        for i in range(len(sort_fields) - 1, -1, -1):
+            field = sort_fields[i]
+            ord_ = sort_orders[i]
+            reverse = ord_ == 'desc'
+            try:
+                records_to_show = sorted(records_to_show, key=lambda r: get_sort_value(r, field), reverse=reverse)
+            except Exception:
+                continue
 
     return render_template('result.html',
                            records=records_to_show[:number_of_raws],
                            disable_next_button=(number_of_raws > 90),
                            disable_back_button=(number_of_raws < 9),
-                           sort_by=sort_by,
-                           order=order)
-
+                           sort_by=','.join(sort_fields),
+                           order=','.join(sort_orders))
 
 @app.route('/reload')
 def reload():
