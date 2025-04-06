@@ -8,6 +8,56 @@
       Developed By Amin Nekouei
     </p>
   </div>
+  <!-- 🔍 Unified Search Form: All on one line -->
+<form method="get" action="/search" class="mb-4">
+  <div class="row align-items-center g-2">
+
+    <!-- Radio Buttons -->
+    <div class="col-auto d-flex flex-wrap align-items-center">
+      <label class="form-label fw-bold me-2">Search by:</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="region" id="region" required>
+        <label class="form-check-label" for="region">Region</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="district" id="district">
+        <label class="form-check-label" for="district">District</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="facility_name" id="facility_name">
+        <label class="form-check-label" for="facility_name">Facility Name</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="facility_type" id="facility_type">
+        <label class="form-check-label" for="facility_type">Facility Type</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="address" id="address">
+        <label class="form-check-label" for="address">Address</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="language_of_service" id="language_of_service">
+        <label class="form-check-label" for="language_of_service">Language</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="field" value="operator_id" id="operator_id">
+        <label class="form-check-label" for="operator_id">Operator ID</label>
+      </div>
+    </div>
+
+    <!-- Search Input -->
+    <div class="col-auto">
+      <input type="text" name="query" class="form-control" placeholder="Enter search value" style="width: 300px">
+    </div>
+
+    <!-- Search Button -->
+    <div class="col-auto">
+      <button type="submit" class="btn btn-success rounded-pill" style="width: 120px";>Search</button>
+    </div>
+
+  </div>
+</form>
+
   <div class="row">
     <div class="col-sm-12">
       <div class="d-flex gap-2 justify-content-center py-5">

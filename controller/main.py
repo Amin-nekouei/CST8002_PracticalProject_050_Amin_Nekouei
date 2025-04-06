@@ -149,7 +149,7 @@ def add():
 from flask import redirect, url_for
 
 @app.route('/edit/<int:record_id>', methods=['GET', 'POST'])
-def edit(record_id):
+def Zedit(record_id):
     global records
     global display_records
     form = Form()
@@ -243,6 +243,47 @@ def delete(record_id):
                            records=display_records[start_index:end_index],
                            disable_next_button=disable_next_button,
                            disable_back_button=disable_back_button)
+@app.route('/search')
+def search_dropdown():
+    field = request.args.get('field')
+    query = request.args.get('query', '').lower()
+
+    if not field or not query:
+        return redirect(url_for('home'))
+
+    # Map dropdown field names to DTO attributes
+    field_map = {
+        "region": "_region",
+        "district": "_district",
+        "facility_name": "_facility_name",
+        "facility_type": "_facility_type",
+        "address": "address_combined",  # Special case
+        "language_of_service": "_language_of_service",
+        "operator_id": "_operator_id"
+    }
+
+    attr = field_map.get(field)
+
+    if not attr:
+        return redirect(url_for('home'))
+
+    if attr == "address_combined":
+        filtered_records = [
+            record for record in data_repo.records
+            if query in f"{record._facility_address_1} {record._facility_address_2} {record._facility_address_3}".lower()
+        ]
+    else:
+        filtered_records = [
+            record for record in data_repo.records
+            if query in str(getattr(record, attr, '')).lower()
+        ]
+
+    return render_template('result.html',
+                           records=filtered_records,
+                           disable_next_button=True,
+                           disable_back_button=True)
+
+
 if __name__ == '__main__':
     """Runs the Flask web application."""
     app.run(debug=True, use_reloader=False)
